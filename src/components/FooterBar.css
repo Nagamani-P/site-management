@@ -1,0 +1,32 @@
+.footer-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:12px 20px;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);
+  flex-wrap:wrap;
+  transition:background var(--transition-slow), border-color var(--transition-slow);
+}
+
+.footer-bar__left  { display:flex; align-items:center; flex-wrap:wrap; row-gap:6px; }
+.footer-bar__right { display:flex; align-items:center; gap:10px; }
+
+.footer-status-item { display:flex; align-items:center; gap:5px; }
+.footer-label { font-size:12px; color:var(--text-secondary); white-space:nowrap; }
+.footer-value { font-size:12px; font-weight:600; white-space:nowrap; }
+.footer-value--success { color:var(--success); }
+.footer-value--warning { color:var(--warning); }
+.footer-value--gray    { color:var(--text-secondary); }
+.footer-sep {
+  display:block; width:1px; height:14px; background:var(--border);
+  margin:0 12px; flex-shrink:0;
+}
+
+.active-users-pill {
+  display:inline-flex; align-items:center; gap:6px; padding:4px 10px;
+  background:var(--success-bg); color:var(--success);
+  font-size:12px; font-weight:600; border-radius:99px;
+  transition:transform var(--transition);
+}
+.active-users-pill:hover { transform:scale(1.03); }
+
+.footer-version { font-size:12px; font-weight:500; color:var(--text-tertiary); }

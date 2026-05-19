@@ -1,0 +1,75 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1400px) { .kpi-grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 900px)  { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: box-shadow var(--transition), transform var(--transition),
+              background var(--transition-slow), border-color var(--transition-slow);
+  cursor: default;
+}
+.kpi-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.kpi-card:hover .kpi-card__accent { height: 5px; }
+
+.kpi-card__accent {
+  height: 4px; width: 100%; flex-shrink: 0;
+  transition: height var(--transition);
+}
+
+.kpi-card__body {
+  padding: 14px 16px 12px;
+  display: flex; flex-direction: column; gap: 4px; flex: 1;
+}
+
+.kpi-card__top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.kpi-card__title {
+  font-size: 12px; font-weight: 500; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.kpi-card__value {
+  font-size: 22px; font-weight: 700; color: var(--text-primary);
+  line-height: 1.2; margin-top: 4px;
+  transition: color var(--transition-slow);
+}
+
+.kpi-card__bottom { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kpi-delta {
+  display: flex; align-items: center; gap: 3px;
+  font-size: 12px; font-weight: 600;
+}
+.kpi-delta--success { color: var(--success); }
+.kpi-delta--error   { color: var(--error); }
+.kpi-delta--warning { color: var(--warning); }
+.kpi-delta__label   { font-size: 11px; color: var(--text-tertiary); }
+
+/* ── Sparkline ── */
+.kpi-sparkline {
+  display: flex; align-items: flex-end; gap: 2px;
+  height: 32px; margin-top: 8px;
+}
+.kpi-sparkline__bar {
+  flex: 1; min-width: 4px; border-radius: 2px 2px 0 0;
+  animation: barGrow .5s ease both;
+  transition: filter var(--transition);
+}
+.kpi-card:hover .kpi-sparkline__bar:last-child { filter: brightness(1.15); }
+
+@keyframes barGrow {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to   { transform: scaleY(1); transform-origin: bottom; }
+}

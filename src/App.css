@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════
+   InnoRx Design System — Light Tokens
+═══════════════════════════════════════ */
+:root {
+  --bg-page:        #f9f9fb;
+  --bg-card:        #ffffff;
+  --bg-hover:       #f4f4f8;
+  --border:         #e3e4e9;
+  --border-focus:   #3264fa;
+  --text-primary:   #1a1a1f;
+  --text-secondary: #686b75;
+  --text-tertiary:  #9fa2aa;
+  --brand:          #3264fa;
+  --brand-bg:       #eef0ff;
+  --brand-hover:    #2554e8;
+  --success:        #0a7340;
+  --success-bg:     #ecfaf3;
+  --warning:        #a86b04;
+  --warning-bg:     #fff4dd;
+  --error:          #bf1f2d;
+  --error-bg:       #ffecee;
+  --purple:         #6c3fc4;
+  --purple-bg:      #f3eeff;
+
+  --sidebar-expanded:  240px;
+  --sidebar-collapsed: 64px;
+  --header-height:     64px;
+
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.15);
+  --shadow-panel: -8px 0 40px rgba(0,0,0,.12);
+
+  --transition: 0.2s ease;
+  --transition-slow: 0.35s ease;
+}
+
+/* ═══════════════════════════════════════
+   Dark Theme Overrides
+═══════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg-page:        #0e0e16;
+  --bg-card:        #17171f;
+  --bg-hover:       #1f1f2a;
+  --border:         #2c2c3a;
+  --text-primary:   #e8e8f2;
+  --text-secondary: #8888a8;
+  --text-tertiary:  #55556a;
+  --brand:          #5a82ff;
+  --brand-bg:       #1a2356;
+  --brand-hover:    #4a72ef;
+  --success:        #2ec07a;
+  --success-bg:     #0d231a;
+  --warning:        #e8a020;
+  --warning-bg:     #241a08;
+  --error:          #e84050;
+  --error-bg:       #260d10;
+  --purple:         #a070f0;
+  --purple-bg:      #1e1040;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.3);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.5);
+  --shadow-panel: -8px 0 40px rgba(0,0,0,.5);
+}
+
+/* ═══════════════════════════════════════
+   Reset & Base
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: light; transition: background-color var(--transition-slow); }
+[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  line-height: 1.5;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* ═══════════════════════════════════════
+   Layout Shell
+═══════════════════════════════════════ */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  padding-top: var(--header-height);
+}
+
+/* ═══════════════════════════════════════
+   Scrollbars
+═══════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* ═══════════════════════════════════════
+   Overlay backdrop
+═══════════════════════════════════════ */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+  z-index: 150;
+  animation: fadeIn .2s ease;
+}
+[data-theme="dark"] .overlay-backdrop { background: rgba(0,0,0,.55); }
+
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slideInRight { from { transform: translateX(100%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+@keyframes slideInDown  { from { transform: translateY(-8px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+@keyframes scaleIn { from { transform: scale(.96); opacity:0; } to { transform: scale(1); opacity:1; } }
